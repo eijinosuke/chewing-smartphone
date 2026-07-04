@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gut Overload: Digestive System OS</title>
+  <meta name="description" content="Interactive dashboard presentation showing why chewing food is critical for health, digestion, muscle gains, and height growth. Targeted for teens.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  
+  <div id="app-container">
+    <!-- Sidebar / OS Menu -->
+    <sidebar>
+      <div class="system-title">
+        <h1>GUT ENGINE OS</h1>
+        <span class="sub-tag">v1.2 // Digestive System</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" id="nav-0">
+          <span class="icon">⚙️</span>
+          <span>01 // System Boot</span>
+        </li>
+        <li class="nav-item" id="nav-1">
+          <span class="icon">🔬</span>
+          <span>02 // Surface Physics</span>
+        </li>
+        <li class="nav-item" id="nav-2">
+          <span class="icon">⚠️</span>
+          <span>03 // Esophagus Pipe</span>
+        </li>
+        <li class="nav-item" id="nav-3">
+          <span class="icon">🔥</span>
+          <span>04 // Acid Reactor</span>
+        </li>
+        <li class="nav-item" id="nav-4">
+          <span class="icon">📈</span>
+          <span>05 // Height Limiter</span>
+        </li>
+        <li class="nav-item" id="nav-5">
+          <span class="icon">💨</span>
+          <span>06 // Nutrient Theft</span>
+        </li>
+        <li class="nav-item" id="nav-6">
+          <span class="icon">🎮</span>
+          <span>07 // Chew Challenge</span>
+        </li>
+        <li class="nav-item" id="nav-7">
+          <span class="icon">🛡️</span>
+          <span>08 // OS Protocols</span>
+        </li>
+      </ul>
+
+      <!-- Interactive OS Metrics -->
+      <div class="system-status-box">
+        <div class="status-row">
+          <span class="status-label">SYS STATUS:</span>
+          <span class="status-val green" id="sys-status">Optimal</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">STOMACH pH:</span>
+          <span class="status-val green" id="ph-val">1.5 (Normal)</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">ENERGY OUTPUT:</span>
+          <span class="status-val green" id="energy-val">--</span>
+        </div>
+      </div>
+    </sidebar>
+
+    <!-- Main Slide Display Console -->
+    <main>
+      <!-- Mobile Menu Trigger -->
+      <button class="mobile-menu-trigger" id="mobile-menu-trigger">
+        <span>☰</span> MENU
+      </button>
+
+      <div class="slides-wrapper">
+        
+        <!-- Slide 1: System Boot -->
+        <section class="slide active" id="slide-0">
+          <div class="slide-header">
+            <h2>SYSTEM BOOT: Welcome to your Digestive OS</h2>
+            <span class="slide-number">01</span>
+          </div>
+          <p>
+            Think digestion starts in your stomach? <strong>System Error!</strong> The biggest boss battle of your body's nutrient absorption actually starts in your mouth.
+          </p>
+          <div class="grid-2">
+            <div class="col">
+              <h3>The Mouth (Input Terminal)</h3>
+              <p>Your teeth act as mechanical grinders, and your saliva contains chemical cutters (enzymes). Together, they are designed to liquefy food before it's sent down the hatch.</p>
+              <div class="highlight-box success">
+                <div class="highlight-title">Optimal Input</div>
+                Chewing food into a liquid paste prepares it for instant energy conversion.
+              </div>
+            </div>
+            <div class="col">
+              <h3>The Stomach (Acid Tank)</h3>
+              <p>The stomach is a reactor that uses chemical acid. It does <strong>NOT</strong> have teeth! Gulping huge chunks of food forces the stomach to work in overdrive, triggering a cascade of system failures.</p>
+              <div class="highlight-box danger">
+                <div class="highlight-title">System Alert</div>
+                Swallowing solid chunks is like feeding boulders to a blender.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Surface Area -->
+        <section class="slide" id="slide-1">
+          <div class="slide-header">
+            <h2>PHYSICS CORE: The Surface Area Battle</h2>
+            <span class="slide-number">02</span>
+          </div>
+          <div class="grid-2">
+            <div class="col">
+              <p>
+                In biology, <strong>Surface Area</strong> is everything. Digestive enzymes can only dissolve food from the outside in.
+              </p>
+              <ul class="tech-list">
+                <li><strong>The Gulp Method:</strong> Swallowing a huge unchewed chunk limits enzyme access. The stomach acid dissolves the outer layer, but the core remains completely raw and untouched.</li>
+                <li><strong>The Chew Protocol:</strong> Breaking a chunk into 100 tiny pieces creates massive combined surface area. Acid attacks everything at once, dissolving it in minutes.</li>
+              </ul>
+              <div class="highlight-box warning">
+                <div class="highlight-title">Simulation Control</div>
+                Click "Start Acid Attack" to visualize how acid particles dissolve a large chunk vs. well-chewed particles.
+              </div>
+            </div>
+            <div class="col">
+              <div class="canvas-container">
+                <canvas id="surface-area-canvas"></canvas>
+              </div>
+              <div class="canvas-controls">
+                <button class="btn" id="btn-sa-sim" onclick="toggleSASim()">Start Acid Attack</button>
+                <button class="btn btn-danger" onclick="resetSASim()">Reset</button>
+              </div>
+              <div class="dashboard-meters">
+                <div class="meter-box">
+                  <span class="meter-title">BIG CHUNK STATUS</span>
+                  <div class="meter-display red" id="sa-big-label">100% Solid</div>
+                </div>
+                <div class="meter-box">
+                  <span class="meter-title">CHEWED STATUS</span>
+                  <div class="meter-display green" id="sa-small-label">100% Solid</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Esophagus Pipeline -->
+        <section class="slide" id="slide-2">
+          <div class="slide-header">
+            <h2>PIPELINE THREAT: Esophageal Friction</h2>
+            <span class="slide-number">03</span>
+          </div>
+          <p>
+            Your throat isn't a metal garbage disposal—it is a soft, muscular tube called the <strong>esophagus</strong>. It's designed to slide smooth, liquid food easily down to your stomach.
+          </p>
+          <div class="grid-2">
+            <div class="col">
+              <div class="highlight-box danger">
+                <div class="highlight-title">Pipe Damage & Pain</div>
+                Swallowing a giant, dry chunk of pizza crust or meat scratch/scrapes the throat lining, causing microscopic cuts.
+              </div>
+              <div class="highlight-box warning">
+                <div class="highlight-title">Muscle Spasms</div>
+                If a chunk is too big, your esophagus muscles lock up and contract violently to force it down. This causes that sharp, sudden stabbing pain in the center of your chest.
+              </div>
+            </div>
+            <div class="col">
+              <h3>The Choking Hazard</h3>
+              <p>
+                When you swallow large, unchewed food quickly, it can easily slide down the wrong pipe or get stuck right above your windpipe, cutting off oxygen.
+              </p>
+              <ul class="tech-list">
+                <li><strong>Gulping</strong> is the #1 cause of food-related choking in teenagers.</li>
+                <li>Your windpipe sits right next to the esophagus. Large unchewed lumps press against the windpipe, causing breathing blockages.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Stomach Acid Reactor -->
+        <section class="slide" id="slide-3">
+          <div class="slide-header">
+            <h2>REACTOR FLUX: Acid Flood & Bloating</h2>
+            <span class="slide-number">04</span>
+          </div>
+          <p>
+            When a solid chunk of unchewed food drops into the stomach, the stomach goes into emergency mode.
+          </p>
+          <div class="grid-2">
+            <div class="col">
+              <h3>1. Acid Flood (Heartburn)</h3>
+              <p>To break down a massive solid lump, the stomach must pump out 3x more hydrochloric acid than normal. This acid pool rises up, spilling into your throat and causing a painful, burning sensation (<strong>acid reflux / heartburn</strong>).</p>
+            </div>
+            <div class="col">
+              <h3>2. Engine Lag (Bloating & Cramps)</h3>
+              <p>Chewed food digests in 1-2 hours. Large unchewed food sits in your stomach for 4-6 hours. While it sits there, it starts to ferment. This creates trapped gas, leading to a hard, bloated belly and painful cramps.</p>
+            </div>
+          </div>
+          <div class="highlight-box danger">
+            <div class="highlight-title">Stomach Engine Alert</div>
+            Excess acid destroys stomach lining over time. Chewing acts as a natural buffer to regulate stomach acid.
+          </div>
+        </section>
+
+        <!-- Slide 5: Height Growth Limiter -->
+        <section class="slide" id="slide-4">
+          <div class="slide-header">
+            <h2>SYSTEM LOCKOUT: Height Growth Limiter</h2>
+            <span class="slide-number">05</span>
+          </div>
+          <p>
+            At 13, your body is entering its peak growth spurt. If you want to grow as tall and strong as your genetics allow, chewing your food is a critical factor. Here is why:
+          </p>
+          <div class="growth-infographic">
+            <div class="bone-card">
+              <h4>🦴 Growth Plate Malnutrition</h4>
+              <p>Bones grow longer via cartilage areas called <strong>growth plates</strong>, which require constant Calcium, Vitamin D, and Zinc. When you swallow unchewed food, these key minerals remain locked inside the dense center of the food chunks and pass straight out as waste.</p>
+              <div class="bone-status-bar"><div class="bone-status-fill low" style="width: 25%;"></div></div>
+              <small style="color: var(--accent-red);">Bone Nutrient Delivery: 25% (Throttled)</small>
+            </div>
+            
+            <div class="bone-card">
+              <h4>💤 Sleep & Growth Hormone (GH) Crash</h4>
+              <p>80% of your growth hormone is released while you are in <strong>deep, slow-wave sleep</strong>. If your stomach is overworking all night trying to digest massive unchewed chunks, blood flow is redirected to your gut. This keeps your autonomic nervous system awake, disrupting deep sleep and reducing your peak GH release.</p>
+              <div class="bone-status-bar"><div class="bone-status-fill high" style="width: 90%;"></div></div>
+              <small style="color: var(--accent-green);">Chewed Food sleep quality: 90% (Max GH Release)</small>
+            </div>
+          </div>
+          <div class="highlight-box warning">
+            <div class="highlight-title">Growth Formula</div>
+            Nutrients (Calcium, Zinc, Protein) + Deep Sleep = Optimal Growth Plate Activation. Gulping food short-circuits both!
+          </div>
+        </section>
+
+        <!-- Slide 6: Nutrient Theft & Intestinal Gas -->
+        <section class="slide" id="slide-5">
+          <div class="slide-header">
+            <h2>ENERGY DRAIN: Nutrient Theft & Farts</h2>
+            <span class="slide-number">06</span>
+          </div>
+          <p>
+            After escaping the stomach, unchewed food enters the intestines. This is where the final "nutrient theft" occurs.
+          </p>
+          <div class="grid-2">
+            <div class="col">
+              <h3>Muscle Gains Drained</h3>
+              <p>Your muscles need protein (amino acids) to recover from workouts, sports, and to grow stronger. If you gulp protein sources (like chicken, steak, or eggs) without chewing them into a paste, your gut cannot absorb the amino acids, and they go directly to waste.</p>
+              <div class="highlight-box warning">
+                <div class="highlight-title">Wasted Gains</div>
+                You are literally flushing away the muscle-building proteins you paid for or worked hard to eat.
+              </div>
+            </div>
+            <div class="col">
+              <h3>The Fart Storm (Dysbiosis)</h3>
+              <p>Since your human digestive tract couldn't absorb the core of the unchewed chunks, they pass into the large intestine where massive colonies of gut bacteria reside.</p>
+              <p>The bacteria feast on these unchewed leftovers, fermenting them and producing large amounts of <strong>foul-smelling hydrogen sulfide gas</strong>. This leads to explosive, smelly flatulence and bloating.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 7: Chew Challenge Mini-Game -->
+        <section class="slide" id="slide-6">
+          <div class="slide-header">
+            <h2>CHALLENGE MODE: Chew Simulator</h2>
+            <span class="slide-number">07</span>
+          </div>
+          <p>
+            <strong>Mission:</strong> Click/Tap on the food slice inside the mouth grid below to chew it down before the Gulp Timer forces you to swallow! Aim for <strong>30 Chews</strong> to achieve optimal digestion.
+          </p>
+          
+          <div id="chew-game-panel">
+            <div class="game-canvas-area" id="game-canvas-container">
+              <canvas id="game-canvas"></canvas>
+              
+              <!-- Start Screen Overlay -->
+              <div class="game-overlay" id="overlay-start">
+                <h4>READY PLAYER ONE</h4>
+                <p>Click on the food slice as fast as you can to grind it down before swallowing!</p>
+                <button class="btn btn-success" onclick="startGame()">Start chewing</button>
+              </div>
+
+              <!-- Result Overlay -->
+              <div class="game-overlay hidden" id="overlay-result">
+                <h4 id="result-title">DIGESTION OPTIMIZED</h4>
+                <p id="result-message">Perfect chewing! Food is converted into high-performance fuel.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 15px; text-align: left;">
+                  <div class="stat-monitor"><label>Nutrient Absorption:</label><span id="metric-nutrient">100%</span></div>
+                  <div class="stat-monitor"><label>Growth Plate Fuel:</label><span id="metric-growth">Max</span></div>
+                  <div class="stat-monitor"><label>Gas Accumulation:</label><span id="metric-gas">Stable</span></div>
+                  <div class="stat-monitor"><label>Sleep Quality:</label><span id="metric-sleep">Optimal</span></div>
+                </div>
+
+                <button class="btn btn-success" onclick="initChewGame()">Try Again</button>
+              </div>
+            </div>
+
+            <div class="game-sidebar">
+              <div class="stat-monitor">
+                <label>CHEW COUNT:</label>
+                <span class="value" id="stat-chews">0</span>
+              </div>
+              <div class="stat-monitor">
+                <label>SWALLOW TIMER:</label>
+                <span class="value" id="stat-timer">8.0s</span>
+              </div>
+              
+              <!-- Timer progress bar -->
+              <div style="background: rgba(255,255,255,0.1); height: 10px; border-radius: 5px; overflow: hidden; width: 100%;">
+                <div id="stat-timer-bar" style="background: var(--accent-cyan); height: 100%; width: 100%; transition: width 0.1s linear;"></div>
+              </div>
+
+              <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+                Clicking splits the food into tiny, highly digestible particles.
+              </p>
+
+              <button class="btn btn-danger" onclick="swallowFood()">Swallow early (Gulp!)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 8: OS Protocols -->
+        <section class="slide" id="slide-7">
+          <div class="slide-header">
+            <h2>TACTICAL PROTOCOLS: Peak Performance</h2>
+            <span class="slide-number">08</span>
+          </div>
+          <p>
+            To prevent system failures, update your personal chewing habits with these optimal settings:
+          </p>
+          <div class="grid-2">
+            <div class="col">
+              <h3>⚙️ Protocol 1: The Rule of 30</h3>
+              <p>Aim for <strong>30 chews</strong> per bite for solid food (like meat or pizza). For softer foods, 15-20 is acceptable. The goal is simple: chew until the food is a soft liquid paste before swallowing.</p>
+              
+              <h3>⚙️ Protocol 2: Anchor the Fork</h3>
+              <p>Put your fork, spoon, or sandwich down on the plate between bites. Do not pick it up again until you have completely swallowed the current bite. This naturally prevents gulping.</p>
+            </div>
+            <div class="col">
+              <h3>⚙️ Protocol 3: Water is Hydration, Not a Pusher</h3>
+              <p>Do not use sodas or water to wash down big unchewed chunks. This washes away stomach acid, making digestion even harder, and sends the large chunk straight to your gut unchewed.</p>
+
+              <div class="highlight-box success">
+                <div class="highlight-title">System Status: FULL OPTIMIZATION</div>
+                Chewing more is the easiest hack for more energy, maximum growth spurt potential, faster muscle recovery, and a flat, pain-free stomach.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Presentation Controllers -->
+      <div class="bottom-controls">
+        <button class="btn" id="prev-btn">◀ System Prev</button>
+        <div class="slide-dots">
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <button class="btn" id="next-btn">System Next ▶</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
